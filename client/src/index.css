@@ -1,0 +1,146 @@
+@font-face {
+	font-family: 'varela-round';
+	src: local( 'varela-round' ), url( ./assets/VarelaRound-Regular.ttf ) format( 'truetype' );
+}
+
+@font-face {
+	font-family: 'vcr-osd-mono';
+	src: local( 'vcr-osd-mono' ), url( ./assets/VCR_OSD_MONO.ttf ) format( 'truetype' );
+}
+
+* {
+	font-family: 'vcr-osd-mono';
+	color: #232000;
+	margin: 0;
+	letter-spacing: 0.6px;
+}
+
+html {
+	overflow-y: hidden;
+}
+
+body {
+	scrollbar-width: none; 
+	-ms-overflow-style: none; 
+}
+
+body::-webkit-scrollbar {
+	display: none;
+}
+
+.chat-box {
+	width: 450px;
+	height: 600px;
+	
+	position: absolute;
+	
+	left: 0;
+	top: 0;
+}
+
+.messages {
+	position: absolute;
+	bottom: 0;
+	
+	display: flex;
+	flex-direction: column;
+	
+	gap: 0.5rem;
+	padding: 1rem 0;
+}
+
+.message {
+	position: relative;
+	
+	display: flex;
+	flex-direction: row;
+	
+	gap: 1rem;
+	margin: 1rem;
+}
+
+.message span {
+	display: flex;
+	flex-direction: row;
+}
+
+.profile {
+	width: 48px;
+	height: 48px;
+	
+	border-radius: 48px;
+}
+
+.author {
+	position: absolute;
+	background: #67af49;
+	color: white;
+	
+	rotate: z -3deg;
+	transform: translateY( -25px );
+	
+	padding: 0.4rem 1rem;
+	border-radius: 2rem;
+	
+	top: 0;
+	z-index: 1;
+	
+	font-size: 1.5rem;
+	font-weight: 600;
+	
+	white-space: nowrap;
+}
+
+.owner {
+	background: #ffe401;
+	color: #232000;
+}
+
+.content {
+	background: white;
+	
+	padding: 1.5rem;
+	word-break: break-word;
+	
+	border-radius: 1.5rem;
+	
+	font-weight: 400;
+	font-size: 1.75rem;
+	img {
+		width: 48px;
+		height: 48px;
+		vertical-align: middle;
+	}
+	.large-img {
+		width: 128px;
+		height: 128px;
+	}
+}
+
+.triangle {
+	border-top: 16px solid white;
+	border-left: 16px solid transparent;
+	transform: translate( 2px, 25px );
+}
+
+.message-fade-out {
+	animation: fade-out 0.5s;
+}
+
+.message-gelatine {
+	animation: gelatine 0.5s;
+}
+
+@keyframes gelatine {
+	from, to { transform: scale(1, 1); }
+	0% { opacity: 0; }
+	25% { transform: scale(0.98, 1.02); }
+	50% { transform: scale(1.02, 0.98); }
+	75% { transform: scale(0.99, 1.01); }
+	100% { opacity: 1; }
+}
+
+@keyframes fade-out {
+	0% { opacity: 1; }
+	100% { opacity: 0; }
+}
